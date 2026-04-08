@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MRI Brain Tumor Detector</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        .result { margin-top: 20px; padding: 15px; background: #f0f8ff; border-radius: 8px; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>MRI Brain Tumor Detector</h2>
+    <input type="file" id="imageInput" accept="image/*">
+    <br><br>
+    <button onclick="predict()">Predict</button>
+    <div class="result" id="result" style="display:none"></div>
+
+    <script>
+        async function predict() {
+            const file = document.getElementById('imageInput').files[0];
+            if (!file) { alert('Please select an image'); return; }
+            const formData = new FormData();
+            formData.append('file', file);
+            const res = await fetch('/predict', { method: 'POST', body: formData });
+            const data = await res.json();
+            const div = document.getElementById('result');
+            div.style.display = 'block';
+            div.innerHTML = `<b>Prediction:</b> ${data.prediction}<br>
+                             <b>Confidence:</b> ${data.confidence}%`;
+        }
+    </script>
+</body>
+</html>
